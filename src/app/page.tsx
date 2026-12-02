@@ -94,11 +94,12 @@ export default function Home() {
             <div className="hero-portrait">
               <div className="portrait-mat">
                 <Image
-                  src="/images/manoharan-portrait.jpg"
+                  src="/images/manoharan-portrait.png"
                   alt="Portrait of Dr. P.K. Manoharan"
                   fill
                   priority
-                  sizes="(max-width: 760px) 82vw, (max-width: 1200px) 38vw, 440px"
+                  quality={95}
+                  sizes="(max-width: 466px) 82vw, 400px"
                   className="portrait-image"
                 />
                 <span className="portrait-caption">DR. P.K. MANOHARAN <i /> A LIFE IN EDUCATION</span>
@@ -122,7 +123,7 @@ export default function Home() {
           <div className="chapter-mark"><span>CHAPTER</span><strong>01</strong><i /></div>
           <div className="biography-layout">
             <div className="biography-photo reveal">
-              <Image src="/images/gallery/academic-life-02.jpg" alt="Dr. P.K. Manoharan at an academic event" fill sizes="(max-width: 760px) 90vw, 540px" />
+              <Image src="/images/gallery/academic-life-02.jpg" alt="Dr. P.K. Manoharan at an academic event" fill sizes="(max-width: 366px) calc(100vw - 50px), 323px" quality={95} />
               <span>AN ACADEMIC LIFE IN PICTURES · 01</span>
             </div>
             <div className="biography-copy reveal">
@@ -151,7 +152,14 @@ export default function Home() {
         <section className="recognition section-shell" id="recognition">
           <div className="chapter-heading reveal"><SectionLabel>CHAPTER 03 · HONOUR &amp; RECOGNITION</SectionLabel><h2>Service remembered.<br /><em>Work recognised.</em></h2><p>Distinctions listed in the supplied biography across teaching, social work and national service.</p></div>
           <div className="award-artifacts" aria-label="Award photographs and documents from the supplied biography">
-            {awardImages.map((number) => <figure className="award-artifact" key={number}><Image src={`/images/awards/recognition-${String(number).padStart(2, "0")}.jpg`} alt={`Award image ${number} from the biographical archive`} fill sizes="(max-width: 760px) 28vw, 190px" /></figure>)}
+            {awardImages.map((number) => {
+              const src = `/images/awards/recognition-${String(number).padStart(2, "0")}.jpg`;
+              return (
+                <a className="award-artifact-link" href={src} target="_blank" rel="noreferrer" aria-label={`Open award image ${number} at full resolution`} key={number}>
+                  <figure className="award-artifact"><Image src={src} alt={`Award image ${number} from the biographical archive`} fill sizes="(max-width: 760px) 28vw, 190px" quality={95} /></figure>
+                </a>
+              );
+            })}
           </div>
           <ol className="award-list">
             {awards.map((award, index) => <li className="award-row reveal" key={`${award.title}-${award.year}`}><span className="award-number">0{index + 1}</span><h3>{award.title}</h3><span className="award-body">{award.body}</span><time>{award.year}</time></li>)}
@@ -202,7 +210,7 @@ export default function Home() {
         <section className="press section-tone" id="press">
           <div className="section-shell">
             <div className="section-heading reveal"><div><SectionLabel>CHAPTER 08 · PRESS ARCHIVE</SectionLabel><h2>Public record,<br /><em>preserved.</em></h2></div><p>Newspaper coverage reproduced from the biographical archive.</p></div>
-            <div className="press-grid">{pressImages.map((number) => <a className="press-item" href={`/images/press/scan-${String(number).padStart(2, "0")}.jpg`} target="_blank" rel="noreferrer" key={number} aria-label={`Open press clipping ${number}`}><Image src={`/images/press/scan-${String(number).padStart(2, "0")}.jpg`} alt={`Newspaper clipping ${number} from the supplied biography`} fill sizes="(max-width: 760px) 44vw, 350px" /><span>PRESS CLIPPING · {String(number).padStart(2, "0")} <Arrow /></span></a>)}</div>
+            <div className="press-grid">{pressImages.map((number) => <a className="press-item" href={`/images/press/scan-${String(number).padStart(2, "0")}.jpg`} target="_blank" rel="noreferrer" key={number} aria-label={`Open press clipping ${number}`}><Image src={`/images/press/scan-${String(number).padStart(2, "0")}.jpg`} alt={`Newspaper clipping ${number} from the supplied biography`} fill sizes="(max-width: 760px) 44vw, 350px" quality={95} /><span>PRESS CLIPPING · {String(number).padStart(2, "0")} <Arrow /></span></a>)}</div>
           </div>
         </section>
 

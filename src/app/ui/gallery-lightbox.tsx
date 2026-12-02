@@ -77,7 +77,7 @@ export default function GalleryLightbox({ items }: GalleryLightboxProps) {
               setActiveIndex(index);
             }}
           >
-            <Image src={item.src} alt={item.alt} fill sizes="(max-width: 600px) 46vw, (max-width: 1000px) 30vw, 22vw" />
+            <Image src={item.src} alt={item.alt} fill sizes="(max-width: 600px) 46vw, (max-width: 1000px) 30vw, 22vw" quality={95} />
             <span className="gallery-card-label">ARCHIVE · {String(item.number).padStart(2, "0")}</span>
             <span className="gallery-card-open" aria-hidden="true">↗</span>
           </button>
@@ -97,7 +97,7 @@ export default function GalleryLightbox({ items }: GalleryLightboxProps) {
             <button className="lightbox-close" type="button" aria-label="Close image viewer" onClick={close} ref={closeRef}>×</button>
             <button className="lightbox-arrow lightbox-previous" type="button" aria-label="Previous photograph" onClick={() => move(-1)}>←</button>
             <div className="lightbox-image-wrap">
-              <Image src={items[activeIndex].src} alt={items[activeIndex].alt} fill sizes="90vw" priority />
+              <Image src={items[activeIndex].src} alt={items[activeIndex].alt} fill sizes="1292px" quality={95} priority />
             </div>
             <button className="lightbox-arrow lightbox-next" type="button" aria-label="Next photograph" onClick={() => move(1)}>→</button>
             <div className="lightbox-caption"><span>{String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>{items[activeIndex].alt}</div>
