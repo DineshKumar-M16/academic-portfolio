@@ -1,5 +1,9 @@
 export type NavigationItem = { label: string; href: string };
 
+export function bookSlug(title: string) {
+  return title.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export const navigation: NavigationItem[] = [
   { label: "Home", href: "/" },
   { label: "Biography", href: "/biography" },

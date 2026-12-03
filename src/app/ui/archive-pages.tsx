@@ -4,6 +4,7 @@ import GalleryLightbox, { type GalleryItem } from "./gallery-lightbox";
 import {
   awards,
   books,
+  bookSlug,
   compiledBook,
   distanceEducationRecords,
   editedBookContributions,
@@ -47,8 +48,7 @@ function PageIntro({ page }: { page: ArchivePageKey }) {
     <section className="archive-page-intro">
       <div className="section-shell">
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>{info.chapter}</span></nav>
-        <Label>{info.chapter}</Label>
-        <p className="archive-chapter">THE ACADEMIC ARCHIVE · {String(Object.keys(pageInfo).indexOf(page) + 1).padStart(2, "0")}</p>
+        <p className="archive-chapter">{String(Object.keys(pageInfo).indexOf(page) + 1).padStart(2, "0")} — {info.chapter}</p>
         <h1>{info.title}<br /><em>{info.italic}</em></h1>
         <p className="archive-page-lead">{info.intro}</p>
       </div>
@@ -90,15 +90,15 @@ function BooksArchive() {
       <section className="section-shell archive-section">
         <SectionHeading eyebrow="AUTHORED WORKS · 16 TITLES" title="Books across" accent="disciplines." body="Cover images are reproduced from the résumé. Bibliographic details below preserve the source spellings and ISBNs." />
         <ol className="book-catalogue">
-          {books.map((book, index) => <li className="book-entry" key={book.title}>
-            <div className="book-cover"><Image src={`/images/books/${book.cover}`} alt={`Cover reproduced for ${book.title}`} fill sizes="(max-width: 600px) 38vw, (max-width: 1000px) 22vw, 170px" quality={95} /></div>
+          {books.map((book, index) => <li className="book-entry" id={bookSlug(book.title)} key={book.title}>
+            <div className="book-cover"><Image src={`/images/books/${book.cover}`} alt={`Cover reproduced for ${book.title}`} fill sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 18vw" quality={75} loading="lazy" /></div>
             <div className="book-entry-copy"><span className="book-entry-number">{String(index + 1).padStart(2, "0")} · {book.year}</span><h3>{book.title}</h3><p>{book.publisher}</p>{book.isbn && <small>ISBN {book.isbn}</small>}{book.note && <small className="book-entry-note">{book.note}</small>}</div>
           </li>)}
         </ol>
       </section>
       <section className="section-tone archive-band">
         <div className="section-shell book-compilation">
-          <div className="book-cover book-cover-featured"><Image src={`/images/books/${compiledBook.cover}`} alt={`Cover reproduced for ${compiledBook.title}`} fill sizes="(max-width: 760px) 48vw, 250px" quality={95} /></div>
+          <div className="book-cover book-cover-featured" id="compiled-profile"><Image src={`/images/books/${compiledBook.cover}`} alt={`Cover reproduced for ${compiledBook.title}`} fill sizes="(max-width: 760px) 48vw, 250px" quality={75} loading="lazy" /></div>
           <div><Label>COMPILED PROFILE</Label><h2>{compiledBook.title}</h2><p>Compiled by {compiledBook.compiler}<br />{compiledBook.publisher}</p><p className="source-note">The résumé lists this separately from the authored works.</p></div>
         </div>
       </section>
